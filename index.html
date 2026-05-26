@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ScratchLab | Tutoriales Interactivos de Scratch</title>
+    <!-- Fuente moderna y amigable -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (íconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9f3e6 0%, #ffe6c9 100%);
+            color: #2d2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* paleta Scratch inspirada: naranja, azul, amarillo, verde */
+        :root {
+            --scratch-orange: #f2a900;
+            --scratch-blue: #4c97ff;
+            --scratch-green: #59c059;
+            --scratch-yellow: #ffbf4c;
+            --scratch-red: #ff7e5e;
+            --dark-bg: #2b2b2b;
+            --card-bg: #ffffffdd;
+            --shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        /* header hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem;
+            background: rgba(255,255,240,0.7);
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.2rem;
+            background: linear-gradient(135deg, var(--scratch-orange), var(--scratch-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #3e3a3f;
+        }
+
+        .badge-scratch {
+            display: inline-block;
+            background: var(--scratch-blue);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            box-shadow: 0 4px 0 #1f5cb0;
+        }
+
+        /* tabs de categorías */
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c3e4e;
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.active {
+            background: var(--scratch-orange);
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(242,169,0,0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #fff0dd;
+            transform: translateY(-2px);
+        }
+
+        /* grid de tutoriales */
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tutorial-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            cursor: pointer;
+            border: 1px solid rgba(255,215,150,0.6);
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 30px -12px rgba(0,0,0,0.2);
+        }
+
+        .card-img {
+            height: 160px;
+            background: linear-gradient(125deg, #ffc371, #ff5f6d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        .card-img.scratch-blue {
+            background: linear-gradient(135deg, #4c97ff, #3b7bd6);
+        }
+        .card-img.scratch-green {
+            background: linear-gradient(135deg, #59c059, #3d9e3d);
+        }
+        .card-img.scratch-yellow {
+            background: linear-gradient(135deg, #ffbf4c, #e09d1f);
+        }
+        .card-img.scratch-orange {
+            background: linear-gradient(135deg, #f2a900, #d97f00);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: #1e2a32;
+        }
+
+        .card-content p {
+            color: #4a5562;
+            margin-bottom: 1rem;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #f0ede8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ad7a33;
+        }
+
+        /* modal detalle tutorial */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fffef7;
+            max-width: 700px;
+            width: 100%;
+            max-height: 85vh;
+            border-radius: 2rem;
+            overflow-y: auto;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.3);
+            animation: modalFade 0.2s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            background: var(--scratch-orange);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            transition: 0.1s;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .step-list {
+            margin: 1rem 0 1.5rem 1.5rem;
+        }
+        .step-list li {
+            margin: 0.7rem 0;
+            font-size: 1rem;
+        }
+
+        .code-snippet {
+            background: #1e2a32;
+            color: #e2f0fa;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-scratch {
+            background: var(--scratch-blue);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-scratch:hover {
+            background: #2c6ed9;
+            transform: scale(0.98);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 2rem;
+            border-top: 1px solid #ffe0b5;
+            color: #7c6b55;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .tip {
+            background: #fff2df;
+            border-left: 5px solid var(--scratch-orange);
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-cat"></i> ScratchLab</h1>
+        <p>Tutoriales interactivos y divertidos para dominar Scratch desde cero hasta proyectos increíbles.</p>
+        <div class="badge-scratch"><i class="fas fa-rocket"></i> Aprende creando, juega programando</div>
+    </div>
+
+    <!-- barra de pestañas para filtrar categorías -->
+    <div class="tab-bar">
+        <button class="tab-btn active" data-category="all"><i class="fas fa-globe"></i> Todos</button>
+        <button class="tab-btn" data-category="intro"><i class="fas fa-seedling"></i> Primeros pasos</button>
+        <button class="tab-btn" data-category="movimiento"><i class="fas fa-arrows-alt"></i> Movimiento</button>
+        <button class="tab-btn" data-category="apariencia"><i class="fas fa-palette"></i> Apariencia</button>
+        <button class="tab-btn" data-category="eventos"><i class="fas fa-bolt"></i> Eventos & Lógica</button>
+    </div>
+
+    <!-- grid de tutoriales dinámicos -->
+    <div id="tutorialsGrid" class="tutorials-grid"></div>
+    <div class="footer">
+        <i class="fas fa-laptop-code"></i> ¡Arráncale la creatividad! Cada tarjeta es un mini taller interactivo.
+    </div>
+</div>
+
+<!-- Modal para mostrar paso a paso del tutorial -->
+<div id="tutorialModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">Tutorial</h2>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">
+            <!-- Contenido dinámico cargado desde JS -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- BASE DE DATOS DE TUTORIALES ----------
+    const tutorialsData = [
+        { // 0
+            id: 1,
+            title: "🎬 ¡Hola Mundo! Tu primer proyecto",
+            description: "Aprende a hacer que el gato Scratch diga '¡Hola!' y camine.",
+            category: "intro",
+            icon: "🐱",
+            gradient: "scratch-orange",
+            steps: [
+                "1️⃣ Abre Scratch y elige el objeto 'Gato' por defecto.",
+                "2️⃣ Arrastra el bloque 'Al hacer clic en bandera verde' desde Eventos.",
+                "3️⃣ Agrega 'decir ¡Hola! durante 2 segundos' (de Apariencia).",
+                "4️⃣ Después añade 'mover 50 pasos' (de Movimiento).",
+                "5️⃣ Pon un bloque 'rebotar si toca un borde' y envuélvelo en 'por siempre'.",
+                "🎉 ¡Presiona la bandera verde y mira a tu gato!"
+            ],
+            tip: "Puedes cambiar el texto y los pasos para personalizar el diálogo.",
+            extraCode: "decir [Hola mundo!] por 2 segundos\nmover (50) pasos"
+        },
+        { // 1
+            id: 2,
+            title: "💃 Danza del Gato",
+            description: "Haz que el gato baile cambiando de disfraz y sonido.",
+            category: "movimiento",
+            icon: "🕺",
+            gradient: "scratch-blue",
+            steps: [
+                "1️⃣ En la pestaña de disfraces, duplica el disfraz y edita las patas.",
+                "2️⃣ En código: Al presionar bandera verde, usar 'por siempre'.",
+                "3️⃣ Dentro: 'siguiente disfraz' y 'esperar 0.2 segundos'.",
+                "4️⃣ Agrega un bloque 'tocar sonido maullido' cada 2 disfraces.",
+                "5️⃣ Añade 'mover 10 pasos' y 'rebotar si toca borde' para bailar por la pantalla.",
+                "✨ ¡Tu gato ahora es una estrella del baile!"
+            ],
+            tip: "Prueba otros sonidos desde la biblioteca de Scratch."
+        },
+        { // 2
+            id: 3,
+            title: "🏎️ Juego de Carreras Sencillo",
+            description: "Controla un auto con flechas y compite contra el tiempo.",
+            category: "eventos",
+            icon: "🏁",
+            gradient: "scratch-green",
+            steps: [
+                "1️⃣ Dibuja una pista en el fondo (usando editor de fondos).",
+                "2️⃣ Crea un objeto 'Auto' y reduce su tamaño.",
+                "3️⃣ Usa bloques: 'al presionar tecla flecha arriba' → cambiar y por 10.",
+                "4️⃣ Para las otras flechas: 'cambiar x por' o 'cambiar y por'.",
+                "5️⃣ Añade un cronómetro con variable 'Tiempo' que baje desde 30 segundos.",
+                "6️⃣ Si el auto toca la meta (color verde): mostrar mensaje '¡Ganaste!'."
+            ],
+            tip: "Usa 'si toca color' para detectar la línea de meta."
+        },
+        { // 3
+            id: 4,
+            title: "🌟 Cambia de color mágico",
+            description: "Efecto arcoíris con el gato usando deslizadores.",
+            category: "apariencia",
+            icon: "🌈",
+            gradient: "scratch-yellow",
+            steps: [
+                "1️⃣ Coloca el bloque 'al presionar bandera verde'.",
+                "2️⃣ Agrega 'por siempre' y dentro 'cambiar efecto color por 5'.",
+                "3️⃣ Espera 0.1 segundos para que el cambio sea gradual.",
+                "4️⃣ Usa un deslizador variable llamada 'Velocidad' y multiplícala.",
+                "5️⃣ Para resetear: 'poner efecto color a 0' al iniciar.",
+                "✨ ¡El gato se vuelve un camaleón psicodélico!"
+            ],
+            tip: "Puedes combinar efectos como 'remolino' y 'color'."
+        },
+        { // 4
+            id: 5,
+            title: "🗣️ Diálogo entre personajes",
+            description: "Crea una mini historia con dos personajes conversando.",
+            category: "intro",
+            icon: "💬",
+            gradient: "scratch-orange",
+            steps: [
+                "1️⃣ Agrega un segundo objeto (ej. Perro o Penguin).",
+                "2️⃣ En Gato: Al presionar bandera verde, decir '¡Hola amigo!' 2 segundos.",
+                "3️⃣ Enviar mensaje 'saludo' mediante bloque 'enviar mensaje a todos'.",
+                "4️⃣ En el Perro: Al recibir 'saludo', decir '¡Hola Gato! ¿cómo estás?' 2 segundos.",
+                "5️⃣ Termina con un diálogo divertido usando esperas. ",
+                "🎭 Añade un tercer personaje para más interacción."
+            ],
+            tip: "Utiliza 'enviar mensaje y esperar' para coordinar tiempos."
+        },
+        { // 5
+            id: 6,
+            title: "🌀 Remolino y rebote",
+            description: "Aplica efectos de rotación y rebote loco.",
+            category: "movimiento",
+            icon: "🌀",
+            gradient: "scratch-blue",
+            steps: [
+                "1️⃣ Objeto: bola o estrella. Agrega 'al presionar bandera verde'.",
+                "2️⃣ Dentro de 'por siempre': 'girar 15 grados' y 'mover 8 pasos'.",
+                "3️⃣ Si toca el borde, 'rebotar' + 'cambiar efecto remolino por 25'.",
+                "4️⃣ Añade un 'si' para que al tocar el mouse diga '¡Ouch!'.",
+                "5️⃣ Experimenta con diferentes números de giro."
+            ],
+            tip: "Usa 'establecer estilo rotación' como 'alrededor' para efectos completos."
+        },
+        { // 6
+            id: 7,
+            title: "🧮 Contador de clics",
+            description: "Crea un juego de velocidad: haz clic en el objeto y suma puntos.",
+            category: "eventos",
+            icon: "🖱️",
+            gradient: "scratch-green",
+            steps: [
+                "1️⃣ Crea una variable 'Puntuación'.",
+                "2️⃣ En el objeto (por ejemplo un fantasma): 'al hacer clic en este objeto'.",
+                "3️⃣ Suma 1 a puntuación, cambia a una posición aleatoria (ir a x aleatorio y y aleatorio).",
+                "4️⃣ Agrega un cronómetro que termine el juego a los 15 segundos.",
+                "5️⃣ Muestra mensaje 'Tu puntuación final: ...'",
+                "🏆 ¡Compite con amigos!"
+            ],
+            tip: "Añade sonidos divertidos cada vez que hagan clic."
+        },
+        { // 7
+            id: 8,
+            title: "🎨 Pintor creativo",
+            description: "Dibuja con el mouse dejando un rastro de lápiz.",
+            category: "apariencia",
+            icon: "✏️",
+            gradient: "scratch-yellow",
+            steps: [
+                "1️⃣ Usa el lápiz (extensión 'Pluma' en Scratch).",
+                "2️⃣ Al presionar bandera verde: 'bajar pluma' y 'borrar todo'.",
+                "3️⃣ 'Por siempre': 'ir a puntero del mouse'.",
+                "4️⃣ Si se presiona la tecla espacio: 'subir pluma' para mover sin dibujar.",
+                "5️⃣ Cambia color de pluma con teclas c/r (rojo/verde/azul).",
+                "🖌️ ¡Crea obras de arte!"
+            ],
+            tip: "Usa el bloque 'girar' para hacer espirales con el mouse."
+        }
+    ];
+
+    // Variables globales
+    let currentCategory = "all";
+    const tutorialsGrid = document.getElementById("tutorialsGrid");
+    const modal = document.getElementById("tutorialModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // Función para renderizar tarjetas según categoría
+    function renderTutorials() {
+        const filtered = currentCategory === "all" 
+            ? tutorialsData 
+            : tutorialsData.filter(t => t.category === currentCategory);
+        
+        if (filtered.length === 0) {
+            tutorialsGrid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:3rem;">✨ No hay tutoriales en esta categoría, pero puedes explorar otras ✨</div>`;
+            return;
+        }
+
+        tutorialsGrid.innerHTML = filtered.map(tutorial => {
+            let gradientClass = "scratch-orange";
+            if (tutorial.gradient === "scratch-blue") gradientClass = "scratch-blue";
+            if (tutorial.gradient === "scratch-green") gradientClass = "scratch-green";
+            if (tutorial.gradient === "scratch-yellow") gradientClass = "scratch-yellow";
+            if (tutorial.gradient === "scratch-orange") gradientClass = "scratch-orange";
+            
+            // mapeo de ícono simple o usar icono por defecto
+            const iconHtml = tutorial.icon ? tutorial.icon : "🧩";
+            
+            return `
+                <div class="tutorial-card" data-tutorial-id="${tutorial.id}">
+                    <div class="card-img ${gradientClass}">
+                        <span style="font-size: 4rem;">${iconHtml}</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>${tutorial.title}</h3>
+                        <p>${tutorial.description}</p>
+                        <span class="card-tag"><i class="fas fa-folder-open"></i> ${getCategoryName(tutorial.category)}</span>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Agregar event listeners a cada tarjeta dinámica
+        document.querySelectorAll('.tutorial-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                const id = parseInt(card.getAttribute('data-tutorial-id'));
+                const tutorial = tutorialsData.find(t => t.id === id);
+                if (tutorial) openModal(tutorial);
+            });
+        });
+    }
+
+    function getCategoryName(cat) {
+        const map = {
+            intro: "Primeros pasos",
+            movimiento: "Movimiento",
+            apariencia: "Apariencia",
+            eventos: "Eventos & Lógica"
+        };
+        return map[cat] || "Scratch";
+    }
+
+    // Abrir modal con contenido paso a paso del tutorial seleccionado
+    function openModal(tutorial) {
+        modalTitle.innerHTML = `${tutorial.icon || "📘"} ${tutorial.title}`;
+        
+        // construir contenido con pasos, tip y bloque sugerido
+        let stepsHtml = `<div><h3><i class="fas fa-list-check"></i> Pasos divertidos:</h3><ul class="step-list">`;
+        tutorial.steps.forEach(step => {
+            stepsHtml += `<li>${step}</li>`;
+        });
+        stepsHtml += `</ul>`;
+        
+        if (tutorial.tip) {
+            stepsHtml += `<div class="tip"><i class="fas fa-lightbulb"></i> <strong>Pro tip:</strong> ${tutorial.tip}</div>`;
+        }
+        
+        if (tutorial.extraCode) {
+            stepsHtml += `<div class="code-snippet"><i class="fas fa-code"></i> <span style="font-family:monospace;">${tutorial.extraCode.replace(/\n/g, '<br>')}</span></div>`;
+        }
+        
+        // Botón extra interactivo: abrir sugerencia de proyecto
+        stepsHtml += `<div style="margin-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+                        <button class="btn-scratch" id="scratchTryBtn"><i class="fab fa-scratch"></i> Probar idea en Scratch</button>
+                        <span style="font-size:0.8rem; color:#ad7a33;"><i class="fas fa-mouse-pointer"></i> ¡Sigue cada paso y crea!</span>
+                    </div>`;
+        modalBody.innerHTML = stepsHtml;
+
+        // Simular apertura de página de Scratch al hacer click (recurso educativo externo)
+        const tryBtn = document.getElementById("scratchTryBtn");
+        if (tryBtn) {
+            // Eliminamos el previo listener si existía
+            const newBtn = tryBtn.cloneNode(true);
+            tryBtn.parentNode.replaceChild(newBtn, tryBtn);
+            newBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('https://scratch.mit.edu/projects/editor/?tutorial=getStarted', '_blank');
+            });
+        }
+        
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    // Evento para cerrar modal con X o click fuera (en fondo)
+    closeModalBtn.addEventListener("click", closeModal);
+    window.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+    });
+
+    // Eventos de pestañas
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    function setActiveTab(category) {
+        tabBtns.forEach(btn => {
+            const btnCat = btn.getAttribute('data-category');
+            if (btnCat === category) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        currentCategory = category;
+        renderTutorials();
+    }
+    
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const category = btn.getAttribute('data-category');
+            setActiveTab(category);
+        });
+    });
+    
+    // inicializar app
+    renderTutorials();
+</script>
+</body>
+</html>
